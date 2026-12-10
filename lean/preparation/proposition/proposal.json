@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\theta\\in[\\pi/8,\\pi/2]$ be a real angle in radians. Define the quantities and real symmetric matrix in the proof of Theorem A.1 by",
+      "id": "angle-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ θ ∈ Set.Icc (Real.pi / 8) (Real.pi / 2), (bluhmC6Minus θ).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\nr&=\\sqrt{3},&\n\\eta_1&=12+7r,&\n\\eta_2&=54+31r,\\\\\n\\zeta_1(\\theta)&=12(2+r)\\sin\\theta-4r,\\\\\n\\zeta_2(\\theta)&=\\sqrt{6}\\,\\sqrt{\n  8\\eta_1\\sin\\theta+6\\eta_1\\sin(2\\theta)+6\\eta_2\\cos\\theta+\n  6(2+r)\\cos(2\\theta)+181r+318},\\\\\n\\zeta_3(\\theta)&=-6\\sin\\theta+12(2+r)\\cos\\theta+14r+21.\n\\end{aligned}",
+      "id": "auxiliary-coefficients",
+      "lean_fragment": "  let r := Real.sqrt 3\n  let η₁ := 12 + 7 * r\n  let η₂ := 54 + 31 * r\n  let ζ₁ := 12 * (2 + r) * Real.sin θ - 4 * r\n  let ζ₂ := Real.sqrt 6 * Real.sqrt\n    (8 * η₁ * Real.sin θ + 6 * η₁ * Real.sin (2 * θ) +\n      6 * η₂ * Real.cos θ + 6 * (2 + r) * Real.cos (2 * θ) + 181 * r + 318)\n  let ζ₃ := -(6 * Real.sin θ) + 12 * (2 + r) * Real.cos θ + 14 * r + 21",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\beta_-=\\frac{\\zeta_1(\\theta)-\\zeta_2(\\theta)}{\\zeta_3(\\theta)},",
+      "id": "minus-root",
+      "lean_fragment": "noncomputable def bluhmC6MinusBeta (θ : ℝ) : ℝ :=\n  let r := Real.sqrt 3\n  let η₁ := 12 + 7 * r\n  let η₂ := 54 + 31 * r\n  let ζ₁ := 12 * (2 + r) * Real.sin θ - 4 * r\n  let ζ₂ := Real.sqrt 6 * Real.sqrt\n    (8 * η₁ * Real.sin θ + 6 * η₁ * Real.sin (2 * θ) +\n      6 * η₂ * Real.cos θ + 6 * (2 + r) * Real.cos (2 * θ) + 181 * r + 318)\n  let ζ₃ := -(6 * Real.sin θ) + 12 * (2 + r) * Real.cos θ + 14 * r + 21\n  (ζ₁ - ζ₂) / ζ₃",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\alpha=\\frac{2}{6+4r+r\\beta_-^2}.",
+      "id": "branch-scalar",
+      "lean_fragment": "  let β := bluhmC6MinusBeta θ\n  let α := 2 / (6 + 4 * r + r * β ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_{6,-}(\\theta)=\\frac12\n\\begin{pmatrix}\n-\\cos\\theta+2\\alpha+1 & -\\sin\\theta+2\\alpha\\beta_-+\\frac2r-1\\\\\n-\\sin\\theta+2\\alpha\\beta_-+\\frac2r-1 & \\cos\\theta+2\\alpha\\beta_-^2-1\n\\end{pmatrix}.",
+      "id": "sixth-matrix",
+      "lean_fragment": "noncomputable def bluhmC6Minus (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  let r := Real.sqrt 3\n  let β := bluhmC6MinusBeta θ\n  let α := 2 / (6 + 4 * r + r * β ^ 2)\n  let offDiagonal := -(Real.sin θ) + 2 * α * β + 2 / r - 1\n  (1 / 2 : ℝ) •\n    !![-(Real.cos θ) + 2 * α + 1, offDiagonal;\n       offDiagonal, Real.cos θ + 2 * α * β ^ 2 - 1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Remark A.2 reports a numerical observation about this matrix. Is $C_{6,-}(\\theta)$ positive semidefinite for every $\\theta\\in[\\pi/8,\\pi/2]$? Equivalently, does $v^{\\mathsf{T}}C_{6,-}(\\theta)v\\ge 0$ hold for every such $\\theta$ and every $v\\in\\mathbb{R}^2$?",
+      "id": "positive-semidefiniteness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ θ ∈ Set.Icc (Real.pi / 8) (Real.pi / 2), (bluhmC6Minus θ).PosSemidef",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5aae46711a290e44baf9d5c8c753c369d6d09ebe",
+  "reading": {
+    "en": {
+      "contribution": "The formal target fixes the printed minus-root formula, defines its sixth real symmetric matrix, and states the universal positive semidefiniteness claim on the exact closed interval.",
+      "credit": "Andreas Bluhm, Eric Evert, Igor Klep, Victor Magron and Ion Nechita gave the branch formulas in their proof of Theorem A.1 and reported the numerical observation in Remark A.2.",
+      "motivation": "The proof of Theorem A.1 chooses a branch separately at each angle in its upper interval. Remark A.2 asks, through a numerical observation, whether the minus-sign choice suffices throughout that interval.",
+      "statement": "Remark A.2 reports a numerical observation about this matrix. Is $C_{6,-}(\\theta)$ positive semidefinite for every $\\theta\\in[\\pi/8,\\pi/2]$? Equivalently, does $v^{\\mathsf{T}}C_{6,-}(\\theta)v\\ge 0$ hold for every such $\\theta$ and every $v\\in\\mathbb{R}^2$?",
+      "title": "Positive semidefiniteness of the minus branch in Bluhm et al., Remark A.2"
+    },
+    "zh": {
+      "contribution": "形式化沿用印刷版的减号根及对应的第六个实对称矩阵，将闭区间上逐点半正定性写成全称命题。",
+      "credit": "Andreas Bluhm、Eric Evert、Igor Klep、Victor Magron 和 Ion Nechita 在定理 A.1 的证明中给出两个分支的公式，并在评注 A.2 首句报告了这项数值观察。",
+      "motivation": "定理 A.1 的证明在上段区间的各个角度允许选用两个分支中的一个。评注 A.2 的数值观察提出了能否在该区间始终选用减号分支的问题。",
+      "statement": "评注 A.2 报告了如下数值观察。对每个 $\\theta\\in[\\pi/8,\\pi/2]$，矩阵 $C_{6,-}(\\theta)$ 都半正定吗？等价地，对区间内每个 $\\theta$ 和每个 $v\\in\\mathbb{R}^2$，是否都有 $v^{\\mathsf{T}}C_{6,-}(\\theta)v\\ge 0$？",
+      "title": "Bluhm 等人评注 A.2 中减号分支的半正定性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-201152-B705-BluhmRemarkAMinusBranchPositiveSemidefiniteness",
+  "review_scope": {
+    "boundary_cases": "Both endpoints are included, and the minus formula applies at both. The radicand and denominators stay strictly positive. The quadratic-form inequality also admits equality.",
+    "correspondence": {
+      "conclusion": "The positive direction is universal PSD of the fixed minus branch. Since the matrix is real symmetric, it has the equivalent nonnegative quadratic form on every real two-vector.",
+      "correspondence": "The two translation statements and assumptions agree with the frozen manuscript and Target.lean. Set.Icc supplies exactly the printed endpoints and the branch formula fixes the same C₆,₋ as the remark.",
+      "definitions": "Pages 54–55 of the proof of Theorem A.1 define the two roots, the auxiliary quantities, and the sixth matrix. The source and Lean use the same r, η, ζ, minus root, branch-dependent α, and four entries.",
+      "hypotheses": "The formal input is a real angle in Set.Icc (Real.pi / 8) (Real.pi / 2). Branch data are fixed by the displayed formulas and introduce no additional assumptions.",
+      "reviewer": "site-review-7SMnwGTvBoaCdIuv54KOpZt3emLQFZ-uYcBvfrb8mxY",
+      "scope": "This correspondence is to the first observation in Remark A.2. The determinant-product observation in the next sentence and the alternative SDP tuple in Appendix A.1 have separate source coordinates and targets.",
+      "source_statement": "The first sentence of Remark A.2 in arXiv:2512.17706v1, p. 57, reports that their numerical observation gives PSD for C₆,₋ on [π/8, π/2]. The exact affirmative proposition is the target."
+    },
+    "dependencies": "All formula data are explicitly defined. The Lean file imports Mathlib for real arithmetic, trigonometric functions, finite matrices and Matrix.PosSemidef.",
+    "domains": "The angle and scalars are real, the two-by-two matrix uses real entries, and Mathlib indexes rows and columns by Fin 2. For a real symmetric matrix the complex Hermitian and real quadratic-form tests are equivalent.",
+    "nonvacuity": "Positive π makes the closed interval nonempty. At every admitted angle the input defines a real root and a real matrix, and the matrix admits nonzero real test vectors.",
+    "preparer": "site-publication-5aae46711a290e44baf9d5c8c753c369d6d09ebe",
+    "reviewer": "site-review-7SMnwGTvBoaCdIuv54KOpZt3emLQFZ-uYcBvfrb8mxY",
+    "source_sha256": "17e51996b42e5a867f6e7f84c28884d381d560c437af36da9d3cdfb6a11f83c1",
+    "target_digest": "c1baa99ecb0d7b372316625499e46e73da32737638ef5d7805895fe68998c6a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andreas Bluhm",
+      "Eric Evert",
+      "Igor Klep",
+      "Victor Magron",
+      "Ion Nechita"
+    ],
+    "locator": "Appendix A, Remark A.2, first sentence, p. 57. The proof of Theorem A.1 defines the root and matrix on pp. 54–55.",
+    "path": "README.md",
+    "prior_credit": "Bluhm, Evert, Klep, Magron and Nechita gave the branch formulas in the proof of Theorem A.1 and reported the numerical observation in Remark A.2. Their proof on the upper interval establishes that at least one of the two branch matrices is positive semidefinite at each angle.",
+    "revision": "5aae46711a290e44baf9d5c8c753c369d6d09ebe",
+    "sha256": "17e51996b42e5a867f6e7f84c28884d381d560c437af36da9d3cdfb6a11f83c1"
+  },
+  "source_digest": "17e51996b42e5a867f6e7f84c28884d381d560c437af36da9d3cdfb6a11f83c1",
+  "sources": {
+    "README.md": {
+      "sha256": "17e51996b42e5a867f6e7f84c28884d381d560c437af36da9d3cdfb6a11f83c1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The minus-sign root from the proof of Theorem A.1, pp. 54–55. -/\nnoncomputable def bluhmC6MinusBeta (θ : ℝ) : ℝ :=\n  let r := Real.sqrt 3\n  let η₁ := 12 + 7 * r\n  let η₂ := 54 + 31 * r\n  let ζ₁ := 12 * (2 + r) * Real.sin θ - 4 * r\n  let ζ₂ := Real.sqrt 6 * Real.sqrt\n    (8 * η₁ * Real.sin θ + 6 * η₁ * Real.sin (2 * θ) +\n      6 * η₂ * Real.cos θ + 6 * (2 + r) * Real.cos (2 * θ) + 181 * r + 318)\n  let ζ₃ := -(6 * Real.sin θ) + 12 * (2 + r) * Real.cos θ + 14 * r + 21\n  (ζ₁ - ζ₂) / ζ₃\n\n/-- The real symmetric matrix C₆,₋ printed on p. 55, with α evaluated at β₋. -/\nnoncomputable def bluhmC6Minus (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  let r := Real.sqrt 3\n  let β := bluhmC6MinusBeta θ\n  let α := 2 / (6 + 4 * r + r * β ^ 2)\n  let offDiagonal := -(Real.sin θ) + 2 * α * β + 2 / r - 1\n  (1 / 2 : ℝ) •\n    !![-(Real.cos θ) + 2 * α + 1, offDiagonal;\n       offDiagonal, Real.cos θ + 2 * α * β ^ 2 - 1]\n\n/-- Bluhm, Evert, Klep, Magron and Nechita, arXiv:2512.17706v1,\nRemark A.2, first sentence, p. 57. -/\ndef wishpool_target_prop : Prop :=\n  ∀ θ ∈ Set.Icc (Real.pi / 8) (Real.pi / 2), (bluhmC6Minus θ).PosSemidef\n",
+    "state": "preparing",
+    "target_digest": "c1baa99ecb0d7b372316625499e46e73da32737638ef5d7805895fe68998c6a1"
+  },
+  "target_id": "proposition"
+}
