@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-201152-B705-BluhmRemarkAMinusBranchPositiveSemidefiniteness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Remark A.2 reports a numerical observation about this matrix. Is $C_{6,-}(\\theta)$ positive semidefinite for every $\\theta\\in[\\pi/8,\\pi/2]$? Equivalently, does $v^{\\mathsf{T}}C_{6,-}(\\theta)v\\ge 0$ hold for every such $\\theta$ and every $v\\in\\mathbb{R}^2$?",
+          "title": "Positive semidefiniteness of the minus branch in Bluhm et al., Remark A.2",
+          "value": "The question asks whether the minus-sign root suffices for the sixth positive semidefiniteness constraint throughout the upper interval of the proof of Theorem A.1."
+        },
+        "zh": {
+          "statement": "评注 A.2 报告了如下数值观察。对每个 $\\theta\\in[\\pi/8,\\pi/2]$，矩阵 $C_{6,-}(\\theta)$ 都半正定吗？等价地，对区间内每个 $\\theta$ 和每个 $v\\in\\mathbb{R}^2$，是否都有 $v^{\\mathsf{T}}C_{6,-}(\\theta)v\\ge 0$？",
+          "title": "Bluhm 等人评注 A.2 中减号分支的半正定性",
+          "value": "本题检验定理 A.1 的证明中，能否在上段区间始终采用减号分支的根来满足第六个矩阵的半正定约束。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andreas Bluhm",
+          "Eric Evert",
+          "Igor Klep",
+          "Victor Magron",
+          "Ion Nechita"
+        ],
+        "locator": "Appendix A, Remark A.2, first sentence, p. 57. The proof of Theorem A.1 defines the root and matrix on pp. 54–55.",
+        "path": "README.md",
+        "prior_credit": "Bluhm, Evert, Klep, Magron and Nechita gave the branch formulas in the proof of Theorem A.1 and reported the numerical observation in Remark A.2. Their proof on the upper interval establishes that at least one of the two branch matrices is positive semidefinite at each angle.",
+        "revision": "5aae46711a290e44baf9d5c8c753c369d6d09ebe",
+        "sha256": "17e51996b42e5a867f6e7f84c28884d381d560c437af36da9d3cdfb6a11f83c1"
+      },
+      "state": "preparing",
+      "target_digest": "c1baa99ecb0d7b372316625499e46e73da32737638ef5d7805895fe68998c6a1"
+    }
+  }
 }
