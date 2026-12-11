@@ -24,6 +24,30 @@
           "value": "本题检验定理 A.1 的证明中，能否在上段区间始终采用减号分支的根来满足第六个矩阵的半正定约束。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoints are included, and the minus formula applies at both. The radicand and denominators stay strictly positive. The quadratic-form inequality also admits equality.",
+        "correspondence": {
+          "conclusion": "The positive direction is universal PSD of the fixed minus branch. Since the matrix is real symmetric, it has the equivalent nonnegative quadratic form on every real two-vector.",
+          "correspondence": "The two translation statements and assumptions agree with the frozen manuscript and Target.lean. Set.Icc supplies exactly the printed endpoints and the branch formula fixes the same C₆,₋ as the remark.",
+          "definitions": "Pages 54–55 of the proof of Theorem A.1 define the two roots, the auxiliary quantities, and the sixth matrix. The source and Lean use the same r, η, ζ, minus root, branch-dependent α, and four entries.",
+          "hypotheses": "The formal input is a real angle in Set.Icc (Real.pi / 8) (Real.pi / 2). Branch data are fixed by the displayed formulas and introduce no additional assumptions.",
+          "reviewer": "site-review-7SMnwGTvBoaCdIuv54KOpZt3emLQFZ-uYcBvfrb8mxY",
+          "scope": "This correspondence is to the first observation in Remark A.2. The determinant-product observation in the next sentence and the alternative SDP tuple in Appendix A.1 have separate source coordinates and targets.",
+          "source_statement": "The first sentence of Remark A.2 in arXiv:2512.17706v1, p. 57, reports that their numerical observation gives PSD for C₆,₋ on [π/8, π/2]. The exact affirmative proposition is the target."
+        },
+        "dependencies": "All formula data are explicitly defined. The Lean file imports Mathlib for real arithmetic, trigonometric functions, finite matrices and Matrix.PosSemidef.",
+        "domains": "The angle and scalars are real, the two-by-two matrix uses real entries, and Mathlib indexes rows and columns by Fin 2. For a real symmetric matrix the complex Hermitian and real quadratic-form tests are equivalent.",
+        "evidence": {
+          "audit_sha256": "dab670e0d690ddee0bcfd089d9c009e041d0d85d800bb661ec838ef373be2aba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd5caf634da44a967685c9eb3eacec9fa6d396c0e312ff6cd1a4c27961c9b362"
+        },
+        "nonvacuity": "Positive π makes the closed interval nonempty. At every admitted angle the input defines a real root and a real matrix, and the matrix admits nonzero real test vectors.",
+        "preparer": "site-publication-5aae46711a290e44baf9d5c8c753c369d6d09ebe",
+        "reviewer": "site-review-7SMnwGTvBoaCdIuv54KOpZt3emLQFZ-uYcBvfrb8mxY",
+        "source_sha256": "17e51996b42e5a867f6e7f84c28884d381d560c437af36da9d3cdfb6a11f83c1",
+        "target_digest": "c1baa99ecb0d7b372316625499e46e73da32737638ef5d7805895fe68998c6a1"
+      },
       "source": {
         "authors": [
           "Andreas Bluhm",
@@ -38,7 +62,7 @@
         "revision": "5aae46711a290e44baf9d5c8c753c369d6d09ebe",
         "sha256": "17e51996b42e5a867f6e7f84c28884d381d560c437af36da9d3cdfb6a11f83c1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c1baa99ecb0d7b372316625499e46e73da32737638ef5d7805895fe68998c6a1"
     }
   }

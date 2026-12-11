@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bracket notation and Set.Icc include θ = π/8 and θ = π/2, including the overlap with the preceding piece at π/8.",
+      "clause": "angle-domain",
+      "conclusion": "For each angle in the interval the formal target asserts positive semidefiniteness of bluhmC6Minus at that same angle.",
+      "definitions": "Set.Icc applies the two non-strict real inequalities to the same variable θ. The use of Real.pi means the trigonometric arguments are in radians.",
+      "dependencies": "The angle interval uses the ordinary order on ℝ, and the matrix expressions use the same real angle in the standard real sine and cosine.",
+      "hypotheses": "The sole angle restriction for the target is Real.pi / 8 ≤ θ and θ ≤ Real.pi / 2, exactly the upper interval used in Appendix A.",
+      "nonvacuity": "π is positive, so π/8 is strictly below π/2. Either endpoint gives a real angle to which the universal statement applies.",
+      "quantifiers": "The outer quantifier ranges over every real angle admitted by the closed interval, with no restriction on a grid or sampling.",
+      "scope_and_credit": "Bluhm, Evert, Klep, Magron and Nechita identify this upper interval on page 54 and explicitly state it in the opening sentence of Remark A.2 on page 57.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same lower bounds on the radicand and ζ₃ hold when θ reaches either endpoint, including where sin(2θ) and cos θ vanish at π/2.",
+      "clause": "auxiliary-coefficients",
+      "conclusion": "The Lean lets reproduce the three printed ζ formulas including the sign of the leading −6 sin θ in ζ₃ and both doubled trigonometric arguments in ζ₂.",
+      "definitions": "Page 55 uses √3, 12 + 7√3 and 54 + 31√3. ζ₂ visibly multiplies √6 by a second root that contains all terms through 181√3 + 318.",
+      "dependencies": "Real.sqrt 3 is the positive square root of 3 and Real.sqrt 6 is a separate factor. The remaining operations are real scalar arithmetic and trigonometric functions.",
+      "hypotheses": "On [π/8, π/2], sin θ, sin(2θ) and cos θ are nonnegative. The only potentially negative summand in the radicand is bounded below by −6(2 + r).",
+      "nonvacuity": "The inner radicand is at least 306 + 175r > 0, and ζ₃ is at least 15 + 14r > 0. The printed square roots and their use in the quotient have the usual real meaning throughout.",
+      "quantifiers": "These formulas define coefficients pointwise for each θ. The constants r, η₁ and η₂ are fixed independently of the quantified angle.",
+      "scope_and_credit": "The auxiliary coefficients are displayed on page 55 of the five authors’ proof of Theorem A.1, immediately after the two displayed root choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive lower bound on the shared denominator includes both endpoints. The same minus sign is used at every angle, including π/8 and π/2.",
+      "clause": "minus-root",
+      "conclusion": "bluhmC6MinusBeta θ gives exactly the value β₋ appearing in C₆,₋ on page 55. The determinant equation used to motivate the root introduces no assumption on the target.",
+      "definitions": "The displayed fraction and the final Lean expression both divide ζ₁ − ζ₂ by ζ₃, with the same auxiliary coefficients and the entire difference in the numerator.",
+      "dependencies": "The branch is a closed arithmetic expression in ζ₁, ζ₂ and ζ₃. The formal target requires no imported theorem about the solutions of det(C₃) = 0.",
+      "hypotheses": "The angle lies in the upper interval in the final proposition. The printed quotient is well-defined there because ζ₃ ≥ 15 + 14r > 0.",
+      "nonvacuity": "Both ζ₂ and the denominator have strictly positive defining bounds on the interval, so this branch supplies a definite real scalar at every admissible angle.",
+      "quantifiers": "For each θ the construction evaluates the one root selected by the minus sign in the numerator. No branch-choice quantifier occurs.",
+      "scope_and_credit": "The root is the second choice printed by the original authors at the end of page 54. The first sentence of Remark A.2 identifies the branch through its matrix C₆,₋.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is at least 6 + 4r at both endpoints, even at an angle at which the squared branch value could vanish.",
+      "clause": "branch-scalar",
+      "conclusion": "Substituting the minus-root value for β in the printed formula for α yields exactly the scalar used by bluhmC6Minus θ.",
+      "definitions": "The scalar has numerator 2 and denominator 6 + 4r + r β₋² with r = √3. The squared branch value occurs only in the last summand.",
+      "dependencies": "This Lean line uses the immediately preceding β binding, the positive square root r, and real multiplication, division and squaring.",
+      "hypotheses": "The required sign of the denominator follows from r > 0 and the nonnegativity of the real square. The source supplies no extra inequality as a hypothesis.",
+      "nonvacuity": "The strictly positive lower bound on 6 + 4r + r β₋² ensures ordinary division and a strictly positive scalar α for each allowed real angle.",
+      "quantifiers": "The formula evaluates α separately at the value β₋ of each θ. Both β and α are locally defined quantities in Lean.",
+      "scope_and_credit": "The scalar α is printed in the upper-interval construction just before the root choice on page 54. The branch specialization uses that very formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four matrix entries use the same expressions at the closed endpoints. No matrix from the lower-interval construction is substituted at their overlap.",
+      "clause": "sixth-matrix",
+      "conclusion": "The Lean real scalar action scales all four entries by one half and the single offDiagonal binding supplies the exact repeated entry of the printed symmetric matrix.",
+      "definitions": "The matrix has the common factor 1/2. Its diagonal entries inside that factor are −cos θ + 2α + 1 and cos θ + 2αβ₋² − 1, and both off-diagonal entries are −sin θ + 2αβ₋ + 2/r − 1.",
+      "dependencies": "The matrix is built from real sine, cosine, β₋, α, and r. Symmetry follows directly from the two identical off-diagonal entries.",
+      "hypotheses": "The formulas use the prior definitions of β₋ and α. The positive value r = √3 makes the remaining division by r well-defined.",
+      "nonvacuity": "The row and column index type Fin 2 has two elements, and every scalar in the displayed entries is well-defined for all of the admissible θ.",
+      "quantifiers": "A 2 by 2 real matrix is defined for each θ. The repeated off-diagonal expression contributes a value at each of the two off-diagonal positions.",
+      "scope_and_credit": "The matrix is the lower of the two branch matrices printed on page 55. It is the sixth constraint arising from Eq. (47) on page 54 when β is chosen as β₋.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either endpoint is an admissible counterexample location, and equality in the quadratic form is allowed. The zero test vector is allowed and its quadratic form is zero.",
+      "clause": "positive-semidefiniteness",
+      "conclusion": "The exact asserted direction is C₆,₋(θ) positive semidefinite throughout the closed interval, equivalently vᵀC₆,₋(θ)v ≥ 0 for all real test vectors at all such angles.",
+      "definitions": "For the displayed real symmetric matrix, Matrix.PosSemidef captures the nonnegative quadratic-form condition. Over ℂ the Hermitian quadratic form splits into the sum of the real quadratic forms of the real and imaginary parts.",
+      "dependencies": "The Lean proposition uses the real matrix predicate on bluhmC6Minus. The elementary real-to-complex quadratic-form equivalence justifies the real presentation in both languages.",
+      "hypotheses": "The only quantified restriction is angle membership in the upper interval. The constructed matrix is symmetric by its entries, and there is no separate restriction on test-vector norm or direction.",
+      "nonvacuity": "The interval contains the angle π/2 and the vector space contains nonzero test vectors, including (0,1)ᵀ. The target tests a concrete, defined matrix at that angle.",
+      "quantifiers": "The positive statement quantifies universally over θ in the closed interval. For a given θ its real quadratic-form characterization quantifies over every v in ℝ², including zero.",
+      "scope_and_credit": "Remark A.2, page 57, first sentence records the five authors’ numerical observation on C₆,₋. Its second sentence formulates a separate full-interval observation on the product of the two determinants.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd5caf634da44a967685c9eb3eacec9fa6d396c0e312ff6cd1a4c27961c9b362",
+  "repository": "lean4human/L4H-20261210-201152-B705-BluhmRemarkAMinusBranchPositiveSemidefiniteness",
+  "reviewer_operation": "site-review-7SMnwGTvBoaCdIuv54KOpZt3emLQFZ-uYcBvfrb8mxY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independent first observation in Remark A.2, p. 57, invokes the minus branch of the sixth matrix from pp. 54–55. The six source clauses account for the real closed angle interval, the three auxiliary coefficients and their constants, the chosen minus root, the scalar evaluated in that branch, every entry and the common matrix factor, and the universal PSD conclusion. Both translations state the corresponding real quadratic-form test. For a real symmetric matrix the Hermitian quadratic form on a complex vector is the sum of the two real forms on its real and imaginary parts. The two-branch determinant product in the next sentence and the alternative SDP tuple have their own independent source coordinates. The cited numerical observation is the exact proposition represented, with its truth to be settled by proof or disproof.",
+  "source_digest": "17e51996b42e5a867f6e7f84c28884d381d560c437af36da9d3cdfb6a11f83c1",
+  "target_id": "proposition"
+}
